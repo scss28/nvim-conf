@@ -1,6 +1,9 @@
-local nvim_dir = os.getenv('APPDATA') .. "/nvim"
+local nvim_dir = vim.fn.stdpath("config")
+local data_dir = vim.fn.stdpath("data")
 
--- vim.opt.guicursor = "i:block" -- Use block cursor in insert mode
+local undodir = data_dir .. "/undodir"
+vim.fn.mkdir(undodir, "p")
+
 vim.opt.signcolumn = "yes:1"                             -- Always show sign column
 vim.opt.termguicolors = true                             -- Enable true colors
 vim.opt.ignorecase = true                                -- Ignore case in search
@@ -18,7 +21,7 @@ vim.opt.wrap = false                                     -- Disable line wrappin
 vim.opt.cursorline = true                                -- Highlight the current line
 vim.opt.scrolloff = 8                                    -- Keep 8 lines above and below the cursor
 vim.opt.inccommand = "nosplit"                           -- Shows the effects of a command incrementally in the buffer
-vim.opt.undodir = nvim_dir .. "/undodir"                 -- Directory for undo files
+vim.opt.undodir = undodir                 		 -- Directory for undo files
 vim.opt.undofile = true                                  -- Enable persistent undo
 vim.opt.completeopt = { "menuone", "popup", "noinsert" } -- Options for completion menu
 vim.opt.winborder = "rounded"                            -- Use rounded borders for windows
